@@ -315,7 +315,7 @@
     box.appendChild(head);
     const ICON = { reels: "🎬", carrossel: "🗂️", static: "🖼️", stories: "📸" };
     rounds.forEach((r, ri) => {
-      if (!(r.id in SIDE_OPEN)) SIDE_OPEN[r.id] = MONTH === "all" ? ri === 0 : r.id === MONTH;
+      if (!(r.id in SIDE_OPEN)) SIDE_OPEN[r.id] = r.posts.some(q => q.pauta && q.status === "pendente") || (MONTH === "all" ? ri === 0 : r.id === MONTH);
       const open = SIDE_OPEN[r.id];
       const m = document.createElement("button"); m.type = "button"; m.className = "side-month" + (open ? "" : " closed");
       const arr = document.createElement("span"); arr.className = "arr"; arr.textContent = "▼";
@@ -328,7 +328,7 @@
         m.classList.toggle("closed", !SIDE_OPEN[r.id]); grp.hidden = !SIDE_OPEN[r.id];
       });
       box.appendChild(m); box.appendChild(grp);
-      r.posts.forEach(p => {
+      r.posts.slice().sort((a, b) => (b.pauta ? 1 : 0) - (a.pauta ? 1 : 0)).forEach(p => {
         const b = document.createElement("button"); b.type = "button"; b.className = "side-item";
         const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = p.pauta ? "📝" : (ICON[p.formato] || "🖼️");
         const dot = document.createElement("span"); dot.className = "status-dot " + p.status; chip.appendChild(dot);
@@ -366,7 +366,16 @@
     ];
     const fm = $("pFormats"); fm.textContent = "";
     const pautasPend = everything.filter(p => p.pauta && p.status === "pendente").length;
-    if (pautasPend) { const s = document.createElement("span"); s.textContent = `📝 ${pautasPend} ${pautasPend === 1 ? "pauta" : "pautas"} para aprovar`; fm.appendChild(s); }
+    if (pautasPend) { const s = document.createElement("span"); s.textContent = `📝 ${pautasPend} ${pautasPend === 1 ? "pauta" : "pautas"} para aprovar`; s.style.cursor = "pointer"; s.setAttribute("role", "button"); s.tabIndex = 0;
+      const go = () => {
+        const r = STATE.rounds.find(x => x.posts.some(q => q.pauta && q.status === "pendente"));
+        if (!r) return;
+        const q = r.posts.find(x => x.pauta && x.status === "pendente");
+        MONTH = r.id; render(); openPost(q.id);
+      };
+      s.addEventListener("click", go);
+      s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      fm.appendChild(s); }
     kinds.forEach(([k, ic, one, many]) => {
       const n = all.filter(p => p.formato === k).length;
       if (!n) return;
