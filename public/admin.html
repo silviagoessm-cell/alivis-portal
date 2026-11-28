@@ -23,6 +23,24 @@
   .pimg .th{width:56px;height:56px;border-radius:50%;background:var(--surface-3);overflow:hidden;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:11px}
   .pimg.cover .th{border-radius:8px;width:84px}
   .pimg .th img{width:100%;height:100%;object-fit:cover}
+  /* visualização: cards grandes, lista compacta ou quadrados lado a lado */
+  .vtabs{display:flex;border-top:1px solid var(--line);margin:0 0 14px}
+  .vtabs button{flex:1;border:none;background:none;padding:12px 0;cursor:pointer;color:var(--text-faint);border-top:2px solid transparent;margin-top:-1px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:13px;font-weight:600}
+  .vtabs button.on{color:var(--text);border-top-color:var(--text)}
+  .vtabs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:420px){.vtabs button span{display:none}}
+  #clients.mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:start}
+  #clients.mode-grid .card,#clients.mode-list .card{margin-bottom:0}
+  #clients.mode-list{display:flex;flex-direction:column;gap:10px}
+  #clients .card.compact:not(.open) .more-part{display:none}
+  #clients .card.compact.open{grid-column:1 / -1}
+  #clients .card.compact .linkbox input{flex:1 1 140px;min-width:0}
+  #clients.mode-list .card.compact:not(.open){display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
+  #clients.mode-list .card.compact:not(.open) .cl-head{margin:0;flex:1 1 200px}
+  #clients.mode-list .card.compact:not(.open) .linkbox{margin:0;flex:2 1 320px}
+  #clients.mode-list .card.compact:not(.open) .msg{flex-basis:100%;margin:0}
+  .edit-btn{padding:7px 12px}
+  #clients{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -37,6 +55,12 @@
     </div>
     <button class="btn ghost" id="logoutBtn">Sair</button>
   </div>
+
+  <nav class="vtabs" id="vtabs" aria-label="Modo de visualização">
+    <button type="button" data-mode="cards" class="on" aria-label="Cards grandes"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/></svg><span>Cards</span></button>
+    <button type="button" data-mode="list" aria-label="Lista compacta"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Lista</span></button>
+    <button type="button" data-mode="grid" aria-label="Quadrados lado a lado"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Quadrados</span></button>
+  </nav>
 
   <div id="clients"></div>
 
@@ -85,7 +109,24 @@
 
   function setMsg(el, text, kind) { el.textContent = text; el.className = "msg " + (kind || ""); }
 
+  let MODE = "cards";
+  try { MODE = localStorage.getItem("alivis-admin-view") || "cards"; } catch (e) {}
+  if (!["cards", "list", "grid"].includes(MODE)) MODE = "cards";
+  function applyMode() {
+    const box = document.getElementById("clients");
+    box.className = "mode-" + MODE;
+    document.querySelectorAll("#vtabs button").forEach(b => b.classList.toggle("on", b.dataset.mode === MODE));
+  }
+  document.getElementById("vtabs").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-mode]");
+    if (!b) return;
+    MODE = b.dataset.mode;
+    try { localStorage.setItem("alivis-admin-view", MODE); } catch (e) {}
+    load();
+  });
+
   async function load() {
+    applyMode();
     const res = await fetch("/api/admin/clients");
     const { clients = [] } = await res.json();
     const box = document.getElementById("clients");
@@ -96,14 +137,16 @@
 
   function card(c) {
     const el = document.createElement("div");
-    el.className = "card";
+    const compact = MODE !== "cards";
+    el.className = "card" + (compact ? " compact" : "");
     el.innerHTML = `
-      <div class="cl-head"><h3>${esc(c.brand_name)}</h3><span class="hint" style="margin:0">${c.notion_database_id ? "Notion ligado ✓" : "Sem calendário ligado"}</span></div>
+      <div class="cl-head"><h3>${esc(c.brand_name)}</h3><span class="hint" style="margin:0">${c.notion_database_id ? "Notion ligado ✓" : "Sem calendário ligado"}</span>${compact ? '<button class="btn secondary edit-btn" data-a="toggle">Editar</button>' : ""}</div>
       <div class="linkbox">
         <input readonly value="${esc(linkOf(c))}" aria-label="Link do cliente">
         <button class="btn" data-a="copy">Copiar link</button>
         <a class="btn secondary" data-a="open" href="/c/${esc(c.link_token)}" target="_blank" rel="noopener">Abrir</a>
       </div>
+      <div class="more-part">
       <div class="field"><label>Calendário no Notion (link)</label>
         <input class="nid" value="${esc(c.notion_database_id || "")}" placeholder="cole o link do calendário do cliente"></div>
       <div class="profile-box">
@@ -121,6 +164,7 @@
         <button class="btn secondary" data-a="test">Testar conexão</button>
         <button class="btn ghost" data-a="regen">Gerar novo link</button>
         <button class="btn ghost" data-a="del">Excluir</button>
+      </div>
       </div>
       <p class="msg"></p>`;
     const msg = el.querySelector(".msg");
@@ -143,6 +187,7 @@
       const a = ev.target.dataset && ev.target.dataset.a;
       if (!a || a === "open") return;
       const btn = ev.target;
+      if (a === "toggle") { const open = el.classList.toggle("open"); btn.textContent = open ? "Fechar" : "Editar"; return; }
       if (a === "pick-avatar" || a === "pick-cover") { el.querySelector(`[data-file="${a.slice(5)}"]`).click(); }
       if (a === "save-profile") {
         const r = await api("PATCH", { clientId: c.id, handle: el.querySelector(".p-handle").value, bio: el.querySelector(".p-bio").value });

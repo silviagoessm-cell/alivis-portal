@@ -96,6 +96,8 @@ export type PortalPost = {
   label: string;
   icon: string;
   gravar: boolean;
+  pauta: boolean;
+  texto: string;
   rede: string[];
   data_programada: string;
   data_iso: string;
@@ -107,15 +109,22 @@ export type PortalPost = {
   feedback: string | null;
 };
 
-type BodyInfo = { lastEdited: string; legenda: string; roteiro: string[]; imgs: { id: string; v: string }[] };
+type BodyInfo = { lastEdited: string; legenda: string; roteiro: string[]; imgs: { id: string; v: string }[]; texto: string };
 
-function bodyFromBlocks(blocks: any[]): { legenda: string; roteiro: string[]; imgs: { id: string; v: string }[] } {
+const PAUTA_TAG = "[PAUTA]";
+
+function bodyFromBlocks(blocks: any[]): { legenda: string; roteiro: string[]; imgs: { id: string; v: string }[]; texto: string } {
+  const todo: string[] = [];
   const imgs: { id: string; v: string }[] = [];
   const parts: { text: string; list: boolean }[] = [];
   const roteiro: string[] = [];
   let inLegenda = false;
   let inRoteiro = false;
   for (const b of blocks) {
+    if (["paragraph", "bulleted_list_item", "numbered_list_item", "quote", "heading_1", "heading_2", "heading_3", "callout"].includes(b.type)) {
+      const tt = plain(b[b.type]?.rich_text).trim();
+      if (tt) todo.push(b.type === "bulleted_list_item" ? "- " + tt : tt);
+    }
     if (b.type === "image") {
       imgs.push({ id: b.id, v: b.last_edited_time || "" });
       inLegenda = false;
@@ -150,7 +159,7 @@ function bodyFromBlocks(blocks: any[]): { legenda: string; roteiro: string[]; im
   parts.forEach((p, i) => {
     out += i === 0 ? p.text : (p.list && parts[i - 1].list ? "\n" : "\n\n") + p.text;
   });
-  return { legenda: out.trim(), roteiro, imgs };
+  return { legenda: out.trim(), roteiro, imgs, texto: todo.join("\n").slice(0, 1500) };
 }
 
 async function listAllChildren(blockId: string): Promise<any[]> {
@@ -181,7 +190,7 @@ async function pool<T, R>(items: T[], size: number, fn: (x: T) => Promise<R>): P
 
 async function bodyOf(page: any): Promise<BodyInfo> {
   const cache = getStore("notion-cache");
-  const key = `body2-${page.id}`;
+  const key = `body3-${page.id}`;
   try {
     const hit = (await cache.get(key, { type: "json" })) as BodyInfo | null;
     if (hit && hit.lastEdited === page.last_edited_time) return hit;
@@ -214,8 +223,14 @@ export function mapPage(page: any, body: BodyInfo, token: string): PortalPost {
   const comentario = plain(props["Comentário do cliente"]?.rich_text).trim();
   const legendaProp = plain(props["Legenda"]?.rich_text).trim();
 
+  // pauta: Status "Pauta", ou "Ajuste" com comentário marcado [PAUTA] (pedido de ajuste do cliente numa pauta)
+  const pautaAjuste = st === "Ajuste" && comentario.startsWith(PAUTA_TAG);
+  const pauta = st === "Pauta" || pautaAjuste;
+  const comentarioLimpo = pautaAjuste ? comentario.slice(PAUTA_TAG.length).trim() : comentario;
+
   let status: PortalPost["status"] = "pendente";
-  if (st === "Ajuste") status = comentario ? "ajuste" : "revisao";
+  if (pauta) status = pautaAjuste ? "ajuste" : "pendente";
+  else if (st === "Ajuste") status = comentario ? "ajuste" : "revisao";
   else if (aprov === "Aprovado") status = "aprovado";
 
   const imgs = body.imgs.map((i) => ({
@@ -227,6 +242,8 @@ export function mapPage(page: any, body: BodyInfo, token: string): PortalPost {
     label: fmt.label,
     icon: fmt.icon,
     gravar: props["Gravar"]?.checkbox === true,
+    pauta,
+    texto: pauta ? body.texto || "" : "",
     rede,
     data_programada: fmtData(dataIso),
     data_iso: dataIso,
@@ -235,7 +252,7 @@ export function mapPage(page: any, body: BodyInfo, token: string): PortalPost {
     roteiro: body.roteiro || [],
     slides: imgs.length ? imgs : null,
     status,
-    feedback: comentario || null,
+    feedback: comentarioLimpo || null,
   };
 }
 
@@ -248,7 +265,7 @@ export async function listPosts(dbId: string, token: string): Promise<PortalPost
       body: JSON.stringify({
         page_size: 100,
         start_cursor: cursor,
-        filter: { or: [{ property: "Status", status: { equals: "Programar" } }, { property: "Status", status: { equals: "Ajuste" } }] },
+        filter: { or: [{ property: "Status", status: { equals: "Programar" } }, { property: "Status", status: { equals: "Ajuste" } }, { property: "Status", status: { equals: "Pauta" } }] },
         sorts: [{ property: "Data", direction: "ascending" }],
       }),
     });
@@ -272,6 +289,7 @@ export function groupByMonth(posts: PortalPost[]) {
     id: k,
     label: k === "sem-data" ? "Sem data definida" : `${MESES[parseInt(k.slice(5), 10) - 1]} ${k.slice(0, 4)}`.replace(/^./, (c) => c.toUpperCase()),
     posts: groups.get(k)!,
+    pautas: groups.get(k)!.filter((p) => p.pauta && p.status === "pendente").length,
   }));
 }
 
@@ -281,8 +299,27 @@ export async function applyFeedback(dbId: string, postId: string, status: string
   const parent = page.parent?.database_id || "";
   if (parent.replace(/-/g, "") !== dbId.replace(/-/g, "")) throw new NotionError(404, "Post não encontrado.");
   const current = page.properties?.["Status"]?.status?.name;
+  const curComment = plain(page.properties?.["Comentário do cliente"]?.rich_text).trim();
+  const isPauta = current === "Pauta" || (current === "Ajuste" && curComment.startsWith(PAUTA_TAG));
   const props: Record<string, any> = {};
-  if (status === "aprovado") {
+  if (isPauta) {
+    // pauta: aprovada vai para Redação; ajuste volta como "Ajuste" marcado [PAUTA]
+    if (status === "aprovado") {
+      props["Status"] = { status: { name: "Redação" } };
+      props["Aprovação do cliente"] = { select: { name: "Pendente" } };
+      props["Comentário do cliente"] = { rich_text: [] };
+    } else if (status === "ajuste") {
+      props["Status"] = { status: { name: "Ajuste" } };
+      props["Aprovação do cliente"] = { select: { name: "Pendente" } };
+      props["Comentário do cliente"] = { rich_text: [{ type: "text", text: { content: `${PAUTA_TAG} ${String(feedback || "")}`.slice(0, 1900) } }] };
+    } else {
+      props["Status"] = { status: { name: "Pauta" } };
+      props["Comentário do cliente"] = { rich_text: [] };
+    }
+  } else if (current === "Redação" && status === "pendente") {
+    // desfazer a aprovação de uma pauta logo depois de aprovar
+    props["Status"] = { status: { name: "Pauta" } };
+  } else if (status === "aprovado") {
     props["Aprovação do cliente"] = { select: { name: "Aprovado" } };
     props["Comentário do cliente"] = { rich_text: [] };
     if (current === "Ajuste") props["Status"] = { status: { name: "Programar" } };
