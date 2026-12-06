@@ -36,6 +36,30 @@
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   if (reduce) document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 
+
+  // movimento fixo por tipo de parte dos cases: pedido entra da direita,
+  // o que fizemos/entregas da esquerda, resultado cresce do centro
+  var mvMap = [['O QUE A CLIENTE PEDIU', 'mv-right'], ['O QUE FIZEMOS', 'mv-left'], ['O QUE FOI ENTREGUE', 'mv-left'], ['RESULTADO', 'mv-zoom']];
+  var mvIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('mv-in');
+      mvIo.unobserve(en.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section.block').forEach(function (sec) {
+    var k = sec.querySelector('.kicker');
+    if (!k) return;
+    var t = k.textContent.trim().toUpperCase();
+    for (var i = 0; i < mvMap.length; i++) {
+      if (t === mvMap[i][0]) {
+        sec.classList.add('mv', mvMap[i][1]);
+        if (reduce) sec.classList.add('mv-in'); else mvIo.observe(sec);
+        break;
+      }
+    }
+  });
+
   // barra de progresso, nav e parallax
   var bar = document.querySelector('.progress');
   var nav = document.querySelector('.nav');

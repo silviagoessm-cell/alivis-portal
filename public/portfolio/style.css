@@ -169,3 +169,13 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
 .deliv span{font-size:clamp(16px,1.2vw,19px);line-height:1.45}
 @media (max-width:760px){.deliv{grid-template-columns:1fr}}
 .only-shots{margin-top:0}
+/* Cases: cada parte tem sempre o mesmo movimento, para criar memória */
+.mv{overflow:hidden}
+.mv>.wrap{transition:transform 1s var(--ease),opacity .9s var(--ease);opacity:0}
+.mv-right>.wrap{transform:translateX(18vw)}
+.mv-left>.wrap{transform:translateX(-18vw)}
+.mv-zoom>.wrap{transform:scale(.82)}
+.mv.mv-in>.wrap{transform:none;opacity:1}
+.mv .reveal{transform:none!important}
+@media (max-width:760px){.mv-right>.wrap{transform:translateX(70px)}.mv-left>.wrap{transform:translateX(-70px)}.mv-zoom>.wrap{transform:scale(.9)}.mv.mv-in>.wrap{transform:none}}
+@media (prefers-reduced-motion:reduce){.mv>.wrap{transition:none;transform:none!important;opacity:1}}
