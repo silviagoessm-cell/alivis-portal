@@ -168,3 +168,4 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
 .deliv b{display:block;font-family:var(--display);font-size:clamp(18px,1.4vw,22px);margin-bottom:6px}
 .deliv span{font-size:clamp(16px,1.2vw,19px);line-height:1.45}
 @media (max-width:760px){.deliv{grid-template-columns:1fr}}
+.only-shots{margin-top:0}
