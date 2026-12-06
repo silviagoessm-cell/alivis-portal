@@ -155,3 +155,10 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
 /* Sobre: texto em letra cursiva, como quem conta uma história */
 .story p{font-family:'Kalam',cursive;font-size:clamp(20px,1.7vw,25px);line-height:1.5}
 .story p+p{margin-top:18px}
+/* Case: pedido e diagnóstico lado a lado, com barra no meio */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}
+.split>div+div{border-left:3px solid var(--verde);padding-left:clamp(32px,5vw,80px)}
+.split .split-title{font-size:clamp(26px,2.6vw,40px);margin:14px 0 18px}
+.split p+p{margin-top:14px}
+.split-statement{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.7vw,26px);line-height:1.25;color:var(--terra)}
+@media (max-width:760px){.split{grid-template-columns:1fr}.split>div+div{border-left:0;padding-left:0;border-top:3px solid var(--verde);padding-top:32px}}
