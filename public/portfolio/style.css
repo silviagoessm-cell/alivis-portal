@@ -179,3 +179,4 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
 .mv .reveal{transform:none!important}
 @media (max-width:760px){.mv-right>.wrap{transform:translateX(70px)}.mv-left>.wrap{transform:translateX(-70px)}.mv-zoom>.wrap{transform:scale(.9)}.mv.mv-in>.wrap{transform:none}}
 @media (prefers-reduced-motion:reduce){.mv>.wrap{transition:none;transform:none!important;opacity:1}}
+.product-photo{display:block;width:100%;max-width:520px;margin:0 auto;border-radius:20px}
