@@ -152,3 +152,5 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
   .reveal{opacity:1;transform:none;letter-spacing:normal}.lines li::before,.stat::before{transform:none}
   html{scroll-behavior:auto}
 }
+/* Sobre: texto em letra cursiva, como quem conta uma história */
+.lead.story{font-family:'Caveat',cursive;font-weight:500;font-size:clamp(26px,2.3vw,34px);line-height:1.3}
