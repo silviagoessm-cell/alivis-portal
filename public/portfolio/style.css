@@ -180,3 +180,28 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
 @media (max-width:760px){.mv-right>.wrap{transform:translateX(70px)}.mv-left>.wrap{transform:translateX(-70px)}.mv-zoom>.wrap{transform:scale(.9)}.mv.mv-in>.wrap{transform:none}}
 @media (prefers-reduced-motion:reduce){.mv>.wrap{transition:none;transform:none!important;opacity:1}}
 .product-photo{display:block;width:100%;max-width:520px;margin:0 auto;border-radius:20px}
+/* Computador: tamanhos mais contidos */
+@media (min-width:761px){
+  body{font-size:clamp(16px,1.1vw,18px)}
+  .wrap{max-width:1120px}
+  h1{font-size:clamp(44px,5.6vw,84px)}
+  h2{font-size:clamp(30px,3.2vw,48px)}
+  h2.display{font-size:clamp(40px,5vw,76px)}
+  h3{font-size:clamp(18px,1.3vw,22px)}
+  .sub{font-size:clamp(20px,1.8vw,28px)}
+  .lead{font-size:clamp(18px,1.35vw,22px)}
+  .statement{font-size:clamp(22px,2.2vw,34px)}
+  .big{font-size:clamp(40px,4.4vw,64px)}
+  .block{padding:clamp(64px,8vw,112px) 0}
+  .hero{min-height:88vh}
+  .case-cover{min-height:70vh}
+  .case-num{font-size:clamp(180px,24vw,380px)}
+  .card{padding:28px}
+  .lines li{font-size:clamp(16px,1.25vw,20px);padding:16px 0}
+  .story p{font-size:clamp(18px,1.4vw,22px)}
+  .split .split-title{font-size:clamp(22px,2vw,32px)}
+  .portrait{max-width:420px}
+  .shots{max-width:900px;margin-left:auto;margin-right:auto}
+  .two-shots{max-width:640px}
+  .product-photo{max-width:440px}
+}
