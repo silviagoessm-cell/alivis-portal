@@ -226,3 +226,34 @@ section.block:has(> .wrap > .shots:nth-child(2):last-child){display:none}
   .nav-cta{padding:8px 16px;font-size:14px}
   .wa-float{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:16px;z-index:60;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:14px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:15px}
 }
+/* Cases de marketing em 3 passos que abrem e fecham */
+.cb .wrap{display:flex;flex-direction:column;gap:16px;max-width:980px}
+.step{border-radius:20px;overflow:hidden}
+.step.s1{background:var(--paper-2)}
+.step.s2{background:#dfe8e4}
+.step.s3{background:#f3e1d6}
+.step summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:22px 28px;font-family:var(--display);font-weight:800;font-size:clamp(19px,1.6vw,24px)}
+.step summary::-webkit-details-marker{display:none}
+.step summary::after{content:"+";margin-left:auto;font-size:28px;line-height:1;transition:transform .3s}
+.step[open] summary::after{transform:rotate(45deg)}
+.sn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;font-size:18px}
+.s1 .sn{background:var(--ink)} .s2 .sn{background:var(--verde)} .s3 .sn{background:var(--terra)}
+.sb{padding:0 28px 28px}
+.sb-photo{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.sb-photo .product-photo{max-width:320px}
+.pe{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pe>div{background:rgba(255,255,255,.55);border-radius:14px;padding:18px}
+.pe .pe-est{grid-column:1/-1;background:var(--verde);color:#fff}
+.pe .pe-est .kicker{color:#e6efe9}
+.pe .kicker,.sb .kicker{font-size:12px;margin-bottom:6px}
+.fmt{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.fmt li{background:rgba(255,255,255,.6);border-radius:14px;padding:16px;font-size:16px}
+.fmt b{display:block;color:var(--terra);font-family:var(--display);font-size:18px;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:var(--ink);color:var(--paper);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+.qtd{background:var(--terra);color:var(--on-terra);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+.qtd .kicker{color:#f6d9c8}
+.medir{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.medir li{border:2px solid var(--verde);border-radius:999px;padding:6px 14px;font-size:14px}
+.badge{display:inline-block;margin-top:20px;background:var(--terra-light);color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.5px;padding:8px 16px;border-radius:999px}
+@media (max-width:760px){.sb-photo,.pe,.fmt{grid-template-columns:1fr}.step summary{padding:18px 20px}.sb{padding:0 20px 22px}}
