@@ -211,3 +211,18 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
 .fm li{padding:12px 0;border-bottom:1px solid rgba(15,44,61,.15)}
 .fm b{color:var(--terra)}
 .note{margin-top:32px;font-style:italic}
+/* Espaços de foto/print sem conteúdo ficam escondidos até chegar a imagem */
+.ph{display:none!important}
+.two:has(> .ph),.two:has(> div > .ph:only-child),.contact-grid:has(> .ph){grid-template-columns:1fr}
+#sobre .story{max-width:780px}
+section.block:has(> .wrap > .shots:nth-child(2):last-child){display:none}
+.avatar.mono{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,56px);box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--verde)}
+/* Contato mais fácil de tocar */
+.fact a{display:inline-block;padding:8px 0;min-height:40px}
+/* Botão de conversa no topo e WhatsApp fixo no celular */
+.nav-cta{background:var(--terra);color:var(--on-terra);text-decoration:none;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;white-space:nowrap}
+.wa-float{display:none}
+@media (max-width:760px){
+  .nav-cta{padding:8px 16px;font-size:14px}
+  .wa-float{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:16px;z-index:60;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:14px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:15px}
+}

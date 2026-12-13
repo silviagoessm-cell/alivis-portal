@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio-silviagoes.silviagoessm.workers.dev/sitemap.xml

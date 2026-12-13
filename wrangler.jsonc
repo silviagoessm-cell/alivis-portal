@@ -1,0 +1,8 @@
+// Portfólio da Silvia na Cloudflare (só arquivos estáticos, grátis).
+// Na Cloudflare: Workers > Create > Import a repository > alivis-portal.
+// Deploy command: npx wrangler deploy
+{
+  "name": "portfolio-silviagoes",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public/portfolio" }
+}

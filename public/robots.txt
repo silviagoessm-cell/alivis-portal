@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /$
+Disallow: /index.html
+Disallow: /admin.html
+Disallow: /cliente.html
+Disallow: /api/
+Allow: /portfolio/
