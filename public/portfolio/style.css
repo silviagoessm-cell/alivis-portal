@@ -153,7 +153,7 @@ h3{font-family:var(--display);font-weight:800;font-size:clamp(20px,1.6vw,26px);l
   html{scroll-behavior:auto}
 }
 /* Sobre: texto em letra cursiva, como quem conta uma história */
-.story p{font-family:'Patrick Hand',cursive;font-size:clamp(21px,1.8vw,26px);line-height:1.5}
+.story p{font-family:'Gochi Hand',cursive;font-size:clamp(21px,1.8vw,26px);line-height:1.5}
 .story p+p{margin-top:18px}
 /* Case: pedido e diagnóstico lado a lado, com barra no meio */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}
@@ -381,3 +381,4 @@ p,h2,h3,li,span{text-wrap:pretty}
 }
 @media (max-width:760px){#sobre .story{margin:0 -8px}#sobre .story p{font-size:19px;line-height:1.45}#sobre .story p+p{margin-top:14px}}
 @media (min-width:1100px){#sobre .sec-head,#sobre .sec-head h2{max-width:none;white-space:nowrap}}
+@media (min-width:1000px){#sobre .story p{font-size:clamp(18px,1.35vw,20.5px)}}
