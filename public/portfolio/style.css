@@ -344,3 +344,4 @@ p,h2,h3,li,span{text-wrap:pretty}
 .beliefs-marquee.js .bl-track{animation:none}
 .beliefs-marquee.js{cursor:grab;user-select:none;-webkit-user-select:none}
 .beliefs-marquee.js.drag{cursor:grabbing}
+.sb-full .sec-head,.sb-full .sec-head h2{max-width:none}
