@@ -46,6 +46,36 @@
     b.addEventListener('click', function () { show(i, true); });
     tags.appendChild(b); return b;
   });
+  // Modo da Silvia: so aparece no aparelho em que ela abriu /adm uma vez
+  var adm = false; try { adm = localStorage.getItem('portfolio-adm') === '1'; } catch (e) {}
+  if (adm) {
+    var box = document.createElement('div'); box.className = 'cp-adm';
+    box.innerHTML = '<p><b>Só você vê esta parte.</b> Toque na estrela do case que deve abrir primeiro.</p><div class="cp-stars"></div><button type="button" class="cp-copy">Copiar link para enviar</button><button type="button" class="cp-sair">Esconder neste aparelho</button>';
+    var slugs = covers.map(slug);
+    var limpo = function (o) { return location.href.split(/[?#]/)[0] + '?ordem=' + o.join('-'); };
+    covers.forEach(function (c, i) {
+      var e = document.createElement('button'); e.type = 'button'; e.className = 'cp-star' + (i ? '' : ' on');
+      e.setAttribute('aria-pressed', !i); e.textContent = (i ? '☆ ' : '★ ') + label(c);
+      e.addEventListener('click', function () {
+        if (!i) return;
+        try { sessionStorage.setItem('portfolio-volta', '1'); } catch (x) {}
+        location.replace(limpo([slugs[i]].concat(slugs.filter(function (_, j) { return j !== i; }))));
+      });
+      box.querySelector('.cp-stars').appendChild(e);
+    });
+    var copy = box.querySelector('.cp-copy');
+    copy.addEventListener('click', function () {
+      var u = limpo(slugs), manual = function () { window.prompt('Copie o link:', u); };
+      if (!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(u).then(function () { copy.textContent = 'Link copiado!'; setTimeout(function () { copy.textContent = 'Copiar link para enviar'; }, 2500); }, manual);
+    });
+    box.querySelector('.cp-sair').addEventListener('click', function () { localStorage.removeItem('portfolio-adm'); box.remove(); });
+    picker.querySelector('.wrap').appendChild(box);
+    window.addEventListener('load', function () {
+      try { if (!sessionStorage.getItem('portfolio-volta')) return; sessionStorage.removeItem('portfolio-volta'); } catch (x) { return; }
+      setTimeout(function () { box.scrollIntoView({ behavior: 'instant', block: 'center' }); }, 60);
+    });
+  }
   function show(i, scroll) {
     groups.forEach(function (g, j) { g.hidden = j !== i; });
     btns.forEach(function (b, j) { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
