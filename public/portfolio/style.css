@@ -296,3 +296,23 @@ section.block:has(> .wrap > .shots:nth-child(2):last-child){display:none}
 .mtag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#dfe8e4;color:var(--ink)}
 .member:nth-child(2n) .mtag{background:#f3e1d6}
 p,h2,h3,li,span{text-wrap:pretty}
+
+/* Cases por tag (23/12) */
+.case-group{scroll-margin-top:60px}
+.case-picker{padding:clamp(40px,6vw,80px) 0;background:var(--paper);text-align:center}
+.cp-txt{font-family:var(--display);font-weight:800;font-size:clamp(20px,2vw,28px);margin:8px 0 22px}
+.cp-tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cp-tag{font:700 16px var(--body);padding:12px 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .2s,color .2s}
+.cp-tag .cp-n{font-size:12px;opacity:.6}
+.cp-tag.on{background:var(--ink);color:#fff8f2}
+.cp-tag:nth-child(3n+1):not(.on){border-color:var(--verde);color:var(--verde)}
+.cp-tag:nth-child(3n+2):not(.on){border-color:var(--terra);color:var(--terra)}
+
+/* Partes do case com cor mais viva (23/12) */
+.step.s1{background:#dfe8e4}.step.s1 summary{background:var(--verde);color:#fff}
+.step.s2{background:#f6e3d8}.step.s2 summary{background:var(--terra);color:#fff}
+.step.s3{background:#dde5ea}.step.s3 summary{background:var(--ink);color:#fff}
+.step .sn{background:#fff8f2!important;font-weight:800}
+.s1 .sn{color:var(--verde)}.s2 .sn{color:var(--terra)}.s3 .sn{color:var(--ink)}
+.step .sb{padding-top:22px}
+.step{box-shadow:0 2px 4px rgba(15,44,61,.06),0 14px 30px -12px rgba(15,44,61,.3)}
