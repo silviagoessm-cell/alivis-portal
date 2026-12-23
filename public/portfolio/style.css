@@ -337,3 +337,8 @@ p,h2,h3,li,span{text-wrap:pretty}
 @media (min-width:761px){.sb-full .cards{grid-template-columns:repeat(2,1fr)!important}}
 .sb-full .split .split-title{font-size:clamp(22px,2vw,30px)}
 @media (max-width:760px){.sb-full .split{grid-template-columns:1fr}.sb-full .split>div+div{border-left:0;padding-left:0;border-top:3px solid var(--verde);padding-top:20px}}
+
+/* Crenças: deslizável com o dedo (23/12) */
+.beliefs-marquee.js{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.beliefs-marquee.js::-webkit-scrollbar{display:none}
+.beliefs-marquee.js .bl-track{animation:none}
