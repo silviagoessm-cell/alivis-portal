@@ -298,7 +298,7 @@ section.block:has(> .wrap > .shots:nth-child(2):last-child){display:none}
 p,h2,h3,li,span{text-wrap:pretty}
 
 /* Cases por tag (23/12) */
-.case-group{scroll-margin-top:60px}
+.case-group{scroll-margin-top:70px}
 .case-picker{padding:clamp(40px,6vw,80px) 0;background:var(--paper);text-align:center}
 .cp-txt{font-family:var(--display);font-weight:800;font-size:clamp(20px,2vw,28px);margin:8px 0 22px}
 .cp-tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
