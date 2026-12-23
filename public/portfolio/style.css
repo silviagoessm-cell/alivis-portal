@@ -342,3 +342,5 @@ p,h2,h3,li,span{text-wrap:pretty}
 .beliefs-marquee.js{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .beliefs-marquee.js::-webkit-scrollbar{display:none}
 .beliefs-marquee.js .bl-track{animation:none}
+.beliefs-marquee.js{cursor:grab;user-select:none;-webkit-user-select:none}
+.beliefs-marquee.js.drag{cursor:grabbing}
