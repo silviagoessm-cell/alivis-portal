@@ -352,3 +352,13 @@ p,h2,h3,li,span{text-wrap:pretty}
 .sb-full .lead+.muted{margin-top:10px}
 .sb-full .two p{max-width:680px}
 .sb-full .two>div:has(.ph):not(:has(p)){display:none}
+
+/* O que fizemos com traço em pé (23/12) */
+.sb-full .split.est{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.est-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.est-list li{display:grid;grid-template-columns:34px 1fr;gap:8px}
+.est-list .num{font-family:var(--display);font-weight:800;color:var(--terra);line-height:1.5}
+.est-list b{font-family:var(--display);font-size:18px}
+.est-list p{margin:4px 0 0}
+@media (max-width:760px){.sb-full .split.est{grid-template-columns:1fr}}
+.est-list .num{font-size:18px;margin:0}
