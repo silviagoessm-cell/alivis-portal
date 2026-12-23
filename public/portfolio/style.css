@@ -295,3 +295,4 @@ section.block:has(> .wrap > .shots:nth-child(2):last-child){display:none}
 
 .mtag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#dfe8e4;color:var(--ink)}
 .member:nth-child(2n) .mtag{background:#f3e1d6}
+p,h2,h3,li,span{text-wrap:pretty}
