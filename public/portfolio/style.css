@@ -316,3 +316,24 @@ p,h2,h3,li,span{text-wrap:pretty}
 .s1 .sn{color:var(--verde)}.s2 .sn{color:var(--terra)}.s3 .sn{color:var(--ink)}
 .step .sb{padding-top:22px}
 .step{box-shadow:0 2px 4px rgba(15,44,61,.06),0 14px 30px -12px rgba(15,44,61,.3)}
+
+/* Textura nos cases e degradê no Mais cases (23/12) */
+.cb{background-color:var(--paper);background-image:radial-gradient(rgba(15,44,61,.13) 1.2px,transparent 1.4px);background-size:18px 18px;background-position:center top}
+.case-picker{position:relative;color:#fff8f2;background:linear-gradient(115deg,var(--verde) 0%,var(--ink) 50%,var(--terra) 100%);padding:clamp(56px,8vw,100px) 0}
+.case-picker::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,248,242,.16) 1.2px,transparent 1.4px);background-size:18px 18px;pointer-events:none}
+.case-picker .wrap{position:relative}
+.case-picker .kicker{color:#f6e3d8}
+.case-picker .cp-txt{color:#fff8f2;font-size:clamp(22px,2.4vw,32px)}
+.case-picker .cp-tag,.case-picker .cp-tag:nth-child(n):not(.on){border-color:#fff8f2;color:#fff8f2;background:rgba(255,248,242,.08)}
+.case-picker .cp-tag:hover{background:rgba(255,248,242,.22)}
+.case-picker .cp-tag.on{background:#fff8f2;color:var(--ink);border-color:#fff8f2}
+.case-picker .cp-tag .cp-n{opacity:.75}
+.sb-full{display:block}
+.sb-full .sec-head{margin-bottom:18px}
+.sb-full .sec-head h2{font-size:clamp(22px,2.2vw,30px)}
+.sb-full .split{gap:28px}
+.sb-full .cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important;gap:16px}
+.sb-full .card{padding:22px 20px}
+@media (min-width:761px){.sb-full .cards{grid-template-columns:repeat(2,1fr)!important}}
+.sb-full .split .split-title{font-size:clamp(22px,2vw,30px)}
+@media (max-width:760px){.sb-full .split{grid-template-columns:1fr}.sb-full .split>div+div{border-left:0;padding-left:0;border-top:3px solid var(--verde);padding-top:20px}}
