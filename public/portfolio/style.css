@@ -362,3 +362,7 @@ p,h2,h3,li,span{text-wrap:pretty}
 .est-list p{margin:4px 0 0}
 @media (max-width:760px){.sb-full .split.est{grid-template-columns:1fr}}
 .est-list .num{font-size:18px;margin:0}
+
+/* 23/12: nota com asterisco embaixo dos cartões de "O que fizemos" */
+.sb-full .est-nota{position:relative;max-width:none;margin:22px 0 0;padding:16px 0 0 20px;border-top:2px solid var(--verde);font-size:16px;line-height:1.55}
+.est-nota span{position:absolute;left:0;color:var(--terra);font-weight:800}
