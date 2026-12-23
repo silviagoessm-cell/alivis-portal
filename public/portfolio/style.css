@@ -345,3 +345,10 @@ p,h2,h3,li,span{text-wrap:pretty}
 .beliefs-marquee.js{cursor:grab;user-select:none;-webkit-user-select:none}
 .beliefs-marquee.js.drag{cursor:grabbing}
 .sb-full .sec-head,.sb-full .sec-head h2{max-width:none}
+
+/* Caixinhas: texto ocupa a largura, sem coluna vazia ao lado (23/12) */
+.sb-full .two:not(:has(> div:nth-child(2))){grid-template-columns:1fr}
+.sb-full .two:not(:has(> div:nth-child(2)))>div{max-width:680px}
+.sb-full .lead+.muted{margin-top:10px}
+.sb-full .two p{max-width:680px}
+.sb-full .two>div:has(.ph):not(:has(p)){display:none}
