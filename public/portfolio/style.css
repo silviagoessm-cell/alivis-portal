@@ -292,3 +292,6 @@ section.block:has(> .wrap > .shots:nth-child(2):last-child){display:none}
 @media (min-width:600px) and (max-width:999px){.cards:has(> .card:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
 #metodo{background-color:var(--paper);background-image:radial-gradient(rgba(15,44,61,.13) 1.2px,transparent 1.4px);background-size:18px 18px}
 .team-lead{max-width:640px;margin-top:14px;color:var(--ink-2)}
+
+.mtag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#dfe8e4;color:var(--ink)}
+.member:nth-child(2n) .mtag{background:#f3e1d6}
